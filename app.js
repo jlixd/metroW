@@ -213,12 +213,13 @@
   /* ---------- autocompletamento ---------- */
   function setupAutocomplete(inputId, listId, key) {
     var input = $(inputId), list = $(listId);
-    var items = [], active = -1;
+    var items = [], active = -1, pressing = false;
 
     function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
     function choose(item) {
       input.value = item.name;
       state[key] = item.id;
+      state.pickedAt = Date.now();
       close();
       updateOk();
       if (key === "from" && !state.to) $("#to").focus();
@@ -229,8 +230,20 @@
         var chips = h("span", { class: "chips" });
         it.lines.forEach(function (l) { chips.appendChild(chip(l)); });
         var li = h("li", { role: "option", "aria-selected": i === active ? "true" : "false" }, h("span", { text: it.name }), chips);
-        // pointerdown: scatta prima del blur dell'input
-        li.addEventListener("pointerdown", function (ev) { ev.preventDefault(); choose(it); });
+        // Si sceglie al "click" (a tocco finito), NON al primo contatto: se il menu sparisse subito,
+        // il tocco "cadrebbe" sul pulsante OK sotto e il percorso partirebbe da solo.
+        li.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();               // l'input non perde il focus
+          pressing = true;
+          setTimeout(function () { pressing = false; }, 700);
+        });
+        li.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+        li.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          pressing = false;
+          choose(it);
+        });
         list.appendChild(li);
       });
       list.hidden = !items.length;
@@ -248,7 +261,7 @@
     }
     input.addEventListener("input", update);
     input.addEventListener("focus", function () { if (input.value) update(); });
-    input.addEventListener("blur", function () { setTimeout(close, 120); });
+    input.addEventListener("blur", function () { setTimeout(function () { if (!pressing) close(); }, 150); });
     input.addEventListener("keydown", function (ev) {
       // Invio non calcola mai il percorso: sceglie il suggerimento (se aperto) oppure chiude la tastiera.
       if (ev.key === "Enter") {
@@ -343,6 +356,8 @@
   /* Il percorso si calcola SOLO premendo il pulsante OK. */
   function onOk() {
     if (!state.from || !state.to) return;
+    // protezione: ignora i tocchi arrivati subito dopo la scelta di un suggerimento
+    if (Date.now() - (state.pickedAt || 0) < 500) return;
     if (state.from === state.to) {
       setMsg("#search-msg", "Partenza e arrivo sono la stessa fermata.", true);
       show("#result", false);
@@ -383,7 +398,7 @@
   }
 
   /* ---------- avvio ---------- */
-  var APP_VERSION = "10"; // tenerla uguale al numero in sw.js (metro-app-vN)
+  var APP_VERSION = "11"; // tenerla uguale al numero in sw.js (metro-app-vN)
 
   function start() {
     $("#ver").textContent = APP_VERSION;
