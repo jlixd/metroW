@@ -10,19 +10,7 @@
   --danger: #b3261e;
   --radius: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1320;
-    --card: #182036;
-    --text: #eef1f8;
-    --muted: #98a2b8;
-    --line: #2a3450;
-    --accent: #eef1f8;
-    --accent-text: #0e1320;
-    --focus: #7fa6ff;
-    --danger: #ff8a80;
-  }
-}
+:root { color-scheme: only light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
