@@ -383,7 +383,7 @@
   }
 
   /* ---------- avvio ---------- */
-  var APP_VERSION = "9"; // tenerla uguale al numero in sw.js (metro-app-vN)
+  var APP_VERSION = "10"; // tenerla uguale al numero in sw.js (metro-app-vN)
 
   function start() {
     $("#ver").textContent = APP_VERSION;
