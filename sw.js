@@ -1,6 +1,6 @@
 /* Service worker: tiene in cache i file dell'app così si apre anche senza internet.
    I dati delle città vengono salvati a parte, nel database del telefono. */
-var CACHE = "metro-app-v8";
+var CACHE = "metro-app-v9";
 var SHELL = [
   "./",
   "index.html",
@@ -29,7 +29,8 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(req).then(function (res) {
+    // "no-cache": chiede sempre al server se il file è cambiato (niente copie vecchie del browser)
+    fetch(req, { cache: "no-cache" }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;

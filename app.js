@@ -383,7 +383,10 @@
   }
 
   /* ---------- avvio ---------- */
+  var APP_VERSION = "9"; // tenerla uguale al numero in sw.js (metro-app-vN)
+
   function start() {
+    $("#ver").textContent = APP_VERSION;
     if ("serviceWorker" in navigator) {
       try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) { /* ignora */ }
     }
