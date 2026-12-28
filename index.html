@@ -35,22 +35,22 @@
 
     <!-- Ricerca percorso -->
     <section id="view-search" hidden>
-      <form id="form" autocomplete="off">
-        <div class="field">
-          <label for="from">Partenza</label>
-          <input id="from" type="text" inputmode="text" placeholder="Fermata di partenza" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="from-list">
+      <form id="form" autocomplete="off" novalidate>
+        <div class="field f-from">
+          <label for="from" class="sr-only">Partenza</label>
+          <input id="from" type="text" inputmode="text" enterkeyhint="next" placeholder="Partenza" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="from-list">
           <ul id="from-list" class="suggest" role="listbox" hidden></ul>
+        </div>
+
+        <div class="field f-to">
+          <label for="to" class="sr-only">Arrivo</label>
+          <input id="to" type="text" inputmode="text" enterkeyhint="done" placeholder="Arrivo" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="to-list">
+          <ul id="to-list" class="suggest" role="listbox" hidden></ul>
         </div>
 
         <button id="swap" class="swap" type="button" aria-label="Scambia partenza e arrivo">⇅</button>
 
-        <div class="field">
-          <label for="to">Arrivo</label>
-          <input id="to" type="text" inputmode="text" placeholder="Fermata di arrivo" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="to-list">
-          <ul id="to-list" class="suggest" role="listbox" hidden></ul>
-        </div>
-
-        <button id="ok" class="primary" type="submit" disabled>OK</button>
+        <button id="ok" class="primary" type="button" disabled>OK</button>
       </form>
 
       <p id="search-msg" class="msg" role="status"></p>

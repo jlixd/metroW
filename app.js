@@ -250,6 +250,13 @@
     input.addEventListener("focus", function () { if (input.value) update(); });
     input.addEventListener("blur", function () { setTimeout(close, 120); });
     input.addEventListener("keydown", function (ev) {
+      // Invio non calcola mai il percorso: sceglie il suggerimento (se aperto) oppure chiude la tastiera.
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        if (!list.hidden && items.length) choose(items[active >= 0 ? active : 0]);
+        else input.blur();
+        return;
+      }
       if (list.hidden) return;
       if (ev.key === "ArrowDown") { active = Math.min(active + 1, items.length - 1); paint(); ev.preventDefault(); }
       else if (ev.key === "ArrowUp") { active = Math.max(active - 1, 0); paint(); ev.preventDefault(); }
@@ -316,22 +323,25 @@
       }
 
       var take = h("div", { class: "take" }, "Prendi ", chip(leg.line), dir ? h("span", { text: "direzione " + dir }) : null);
-      var route = h("p", { class: "route", text: first + " → " + last + " · " + leg.nStops + (leg.nStops === 1 ? " fermata" : " fermate") });
       var ol = h("ol");
       names(leg.stops).forEach(function (n, k) {
         if (k === 0) return;
         ol.appendChild(h("li", { text: n }));
       });
-      var details = h("details", null, h("summary", { text: "Mostra le fermate" }), ol);
-      box.appendChild(h("div", { class: "leg", style: "border-left-color:" + line.color }, take, route, details));
+      // una riga sola: "A → B" a sinistra, "N fermate ▾" a destra (si tocca per vedere l'elenco)
+      var summary = h("summary", null,
+        h("span", { class: "route", text: first + " → " + last }),
+        h("span", { class: "count", text: leg.nStops + (leg.nStops === 1 ? " fermata" : " fermate") }));
+      var details = h("details", null, summary, ol);
+      box.appendChild(h("div", { class: "leg", style: "border-left-color:" + line.color }, take, details));
     });
   }
   function stat(n, l) {
     return h("div", { class: "stat" }, h("div", { class: "n", text: n }), h("div", { class: "l", text: l }));
   }
 
-  function onSubmit(ev) {
-    ev.preventDefault();
+  /* Il percorso si calcola SOLO premendo il pulsante OK. */
+  function onOk() {
     if (!state.from || !state.to) return;
     if (state.from === state.to) {
       setMsg("#search-msg", "Partenza e arrivo sono la stessa fermata.", true);
@@ -379,7 +389,8 @@
     }
     setupAutocomplete("#from", "#from-list", "from");
     setupAutocomplete("#to", "#to-list", "to");
-    $("#form").addEventListener("submit", onSubmit);
+    $("#form").addEventListener("submit", function (ev) { ev.preventDefault(); });
+    $("#ok").addEventListener("click", onOk);
     $("#swap").addEventListener("click", swap);
     $("#btn-city").addEventListener("click", showCityPicker);
     $("#btn-home").addEventListener("click", goHome);
