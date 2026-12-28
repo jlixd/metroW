@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <meta name="color-scheme" content="light dark">
+  <title>metroW</title>
+  <meta name="claude:search" content="Un'app per calcolare percorsi in metropolitana. Si sceglie una città, si digitano fermata di partenza e di arrivo con suggerimenti automatici e si ottengono numero di fermate, tempo stimato, cambi e direzione dei treni. Aspetto semplice e leggibile da telefono; prototipo con la rete di Milano.">
+  <meta name="description" content="Percorsi in metropolitana, anche offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>metroW</h1>
+    <div class="top-actions" id="top-actions" hidden>
+      <button id="btn-home" class="icon-btn" type="button" aria-label="Nuova ricerca" title="Nuova ricerca">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg>
+      </button>
+      <button id="btn-city" class="city-btn" type="button" aria-label="Cambia città"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scelta città (primo avvio) -->
+    <section id="view-cities" hidden>
+      <h2>Scegli la città</h2>
+      <p class="muted" id="cities-hint">Scarica la rete della città: poi funziona anche senza internet.</p>
+      <ul id="cities-list" class="cities"></ul>
+      <p id="cities-msg" class="msg" role="status"></p>
+    </section>
+
+    <!-- Ricerca percorso -->
+    <section id="view-search" hidden>
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <label for="from">Partenza</label>
+          <input id="from" type="text" inputmode="text" placeholder="Fermata di partenza" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="from-list">
+          <ul id="from-list" class="suggest" role="listbox" hidden></ul>
+        </div>
+
+        <button id="swap" class="swap" type="button" aria-label="Scambia partenza e arrivo">⇅</button>
+
+        <div class="field">
+          <label for="to">Arrivo</label>
+          <input id="to" type="text" inputmode="text" placeholder="Fermata di arrivo" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="to-list">
+          <ul id="to-list" class="suggest" role="listbox" hidden></ul>
+        </div>
+
+        <button id="ok" class="primary" type="submit" disabled>OK</button>
+      </form>
+
+      <p id="search-msg" class="msg" role="status"></p>
+      <section id="result" hidden aria-live="polite"></section>
+    </section>
+  </main>
+
+  <footer class="foot">Tempi stimati: 2 min a fermata, 4 min per ogni cambio.</footer>
+
+  <script src="router.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
