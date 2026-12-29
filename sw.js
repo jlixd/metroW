@@ -1,6 +1,6 @@
 /* Service worker: tiene in cache i file dell'app così si apre anche senza internet.
    I dati delle città vengono salvati a parte, nel database del telefono. */
-var CACHE = "metro-app-v15";
+var CACHE = "metro-app-v16";
 var SHELL = [
   "./",
   "index.html",
@@ -8,8 +8,8 @@ var SHELL = [
   "app.js",
   "router.js",
   "manifest.webmanifest",
-  "icons/logo2-192.png",
-  "icons/logo2-512.png"
+  "icons/logo3-192.png",
+  "icons/logo3-512.png"
 ];
 
 self.addEventListener("install", function (e) {
