@@ -26,6 +26,15 @@
       "version": 1,
       "lines": 3,
       "stations": 74
+    },
+    {
+      "id": "londra",
+      "name": "Londra",
+      "country": "Regno Unito",
+      "file": "data/londra.json",
+      "version": 1,
+      "lines": 13,
+      "stations": 351
     }
   ]
 }
