@@ -37,9 +37,12 @@ def slug(s):
     return norm(s).replace(" ", "-")
 
 
+STEM_RE = re.compile(r"\s+M[1-9]$", re.I)
+
+
 def stem(name):
-    """'LORETO M1' -> 'LORETO' (la stessa stazione serve più linee)."""
-    return re.sub(r"\s+M[1-9]$", "", name.strip(), flags=re.I)
+    """'LORETO M1' -> 'LORETO' (la stessa stazione serve più linee). Il suffisso si configura con stopNameStrip."""
+    return STEM_RE.sub("", name.strip())
 
 
 def pretty(name):
@@ -85,9 +88,12 @@ def contains(seq, sub):
 
 def convert(src, cfg, current, log):
     # 1) linee metro e relativi viaggi
+    global STEM_RE
+    STEM_RE = re.compile(cfg.get("stopNameStrip", r"\s+M[1-9]$"), re.I)
+    wanted = cfg.get("routeIds")
     lines = {}
     for r in src.rows("routes.txt"):
-        if r["route_type"] == "1":
+        if (wanted is not None and r["route_id"] in wanted) or (wanted is None and r["route_type"] == "1"):
             lines[r["route_id"]] = r
     if not lines:
         raise SystemExit("ERRORE: nessuna linea di metropolitana (route_type=1) nel feed.")
@@ -110,7 +116,7 @@ def convert(src, cfg, current, log):
             sid = slug(stem(name))
             if sid not in cur_names and sid not in stations:
                 new_stations.append(sid)
-        stations[sid] = cur_names.get(sid) or pretty(name)
+        stations[sid] = cfg.get("displayNames", {}).get(sid) or cur_names.get(sid) or pretty(name)
         return sid
 
     cache = {}
@@ -186,9 +192,11 @@ def convert(src, cfg, current, log):
             a, b = key.split("|")
             if a in used and b in used:
                 segments[key] = round(statistics.median(vals) / 60.0, 2)
-        prev = next((x for x in (current or {}).get("lines", []) if x["id"] == ln), None)
-        color = prev["color"] if prev else "#" + (lines[ln].get("route_color") or "666666")
-        out_lines.append({"id": ln, "color": color, "minutesPerStop": 2, "segments": segments, "routes": maximal})
+        lcfg = cfg.get("lines", {}).get(ln, {})
+        lid = lcfg.get("id", ln)
+        prev = next((x for x in (current or {}).get("lines", []) if x["id"] == lid), None)
+        color = lcfg.get("color") or (prev["color"] if prev else "#" + (lines[ln].get("route_color") or "666666"))
+        out_lines.append({"id": lid, "color": color, "minutesPerStop": 2, "segments": segments, "routes": maximal})
 
     used_all = set(s for l in out_lines for p in l["routes"] for s in p)
     city = {
@@ -202,15 +210,18 @@ def convert(src, cfg, current, log):
     return city, new_stations
 
 
+CFG = {}
+
+
 def check(city, current):
     """Controlli di sanità. Restituisce l'elenco dei problemi (vuoto = tutto bene)."""
     problems = []
-    if len(city["stations"]) < 40:
+    if len(city["stations"]) < CFG.get("minStations", 40):
         problems.append("troppe poche stazioni: %d" % len(city["stations"]))
     prev = {l["id"]: l for l in (current or {}).get("lines", [])}
     for l in city["lines"]:
         n = len(set(s for p in l["routes"] for s in p))
-        if n < 5:
+        if n < CFG.get("minLineStations", 5):
             problems.append("linea %s con solo %d fermate" % (l["id"], n))
         if l["id"] in prev:
             pn = len(set(s for p in prev[l["id"]]["routes"] for s in p))
@@ -240,6 +251,7 @@ def main():
     a = ap.parse_args()
 
     cfg = json.load(open(a.config, encoding="utf-8"))
+    CFG.update(cfg)
     current = json.load(open(a.current, encoding="utf-8")) if a.current and os.path.exists(a.current) else None
     log = lambda s: print(s, flush=True)
 
@@ -255,13 +267,13 @@ def main():
 
     # versione: sale solo se i dati sono davvero cambiati
     def body(c):
-        return json.dumps({k: v for k, v in c.items() if k != "version"}, sort_keys=True, ensure_ascii=False)
+        return json.dumps({k: v for k, v in c.items() if k not in ("version", "note")}, sort_keys=True, ensure_ascii=False)
 
     if current and body(current) == body(city):
         log("Nessuna modifica rispetto ai dati attuali: versione %s invariata." % current.get("version"))
         return
     city["version"] = (current.get("version", 0) if current else 0) + 1
-    city["note"] = "Dati generati dal feed GTFS ufficiale di ATM con tools/gtfs_to_city.py (solo metropolitana)."
+    city["note"] = "Dati generati dal feed GTFS ufficiale con tools/gtfs_to_city.py (solo metropolitana)."
     order = ["id", "name", "version", "note", "interchangeMinutes", "stations", "transfers", "lines"]
     city = {k: city[k] for k in order}
     log("Fermate: %d - linee: %d - versione %d" % (len(city["stations"]), len(city["lines"]), city["version"]))

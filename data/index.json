@@ -8,6 +8,15 @@
       "version": 4,
       "lines": 5,
       "stations": 125
+    },
+    {
+      "id": "genova",
+      "name": "Genova",
+      "country": "Italia",
+      "file": "data/genova.json",
+      "version": 1,
+      "lines": 1,
+      "stations": 8
     }
   ]
 }

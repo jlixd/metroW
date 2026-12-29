@@ -1,0 +1,46 @@
+{
+ "id": "genova",
+ "name": "Genova",
+ "version": 1,
+ "note": "Dati generati dal feed GTFS ufficiale con tools/gtfs_to_city.py (solo metropolitana).",
+ "interchangeMinutes": 4,
+ "stations": {
+  "brignole": "Brignole",
+  "de-ferrari": "De Ferrari",
+  "sant-agostino": "Sant'Agostino",
+  "san-giorgio": "San Giorgio",
+  "darsena": "Darsena",
+  "principe": "Principe",
+  "dinegro": "Dinegro",
+  "brin": "Brin"
+ },
+ "transfers": [],
+ "lines": [
+  {
+   "id": "M",
+   "color": "#D6001C",
+   "minutesPerStop": 2,
+   "segments": {
+    "brignole|de-ferrari": 3.0,
+    "brin|dinegro": 4.0,
+    "darsena|principe": 1.63,
+    "darsena|san-giorgio": 1.37,
+    "de-ferrari|sant-agostino": 1.15,
+    "dinegro|principe": 2.0,
+    "san-giorgio|sant-agostino": 1.85
+   },
+   "routes": [
+    [
+     "brignole",
+     "de-ferrari",
+     "sant-agostino",
+     "san-giorgio",
+     "darsena",
+     "principe",
+     "dinegro",
+     "brin"
+    ]
+   ]
+  }
+ ]
+}

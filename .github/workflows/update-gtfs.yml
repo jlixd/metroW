@@ -1,4 +1,4 @@
-name: Aggiorna dati Milano (GTFS ATM)
+name: Aggiorna dati città (GTFS)
 
 on:
   schedule:
@@ -13,21 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Scarica il GTFS ufficiale
-        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/gtfs.zip" https://dati.comune.milano.it/gtfs.zip
-      - name: Converti (solo metropolitana)
+      - name: Scarica e converti ogni città (un errore non ferma le altre)
         run: |
-          python3 tools/gtfs_to_city.py "$RUNNER_TEMP/gtfs.zip" \
-            --config tools/city_milano.json \
-            --current data/milano.json --out data/milano.json --index data/index.json
+          python3 tools/update_cities.py
       - name: Salva se cambiato
+        if: always()
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
-            V=$(python3 -c "import json;print(json.load(open('data/milano.json'))['version'])")
             git config user.name "github-actions"
             git config user.email "actions@users.noreply.github.com"
             git add data
-            git commit -m "Dati Milano aggiornati dal GTFS (versione $V)"
+            git commit -m "Dati città aggiornati dal GTFS"
             git push
           else
             echo "Nessuna modifica ai dati."

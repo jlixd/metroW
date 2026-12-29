@@ -1,0 +1,24 @@
+{
+  "id": "genova",
+  "name": "Genova",
+  "country": "Italia",
+  "interchangeMinutes": 4,
+  "minRoutesShare": 0.02,
+  "minStations": 6,
+  "minLineStations": 6,
+  "routeIds": ["MM-193"],
+  "stopNameStrip": "\\s*/\\s*METRO.*$",
+  "lines": { "MM-193": { "id": "M", "color": "#D6001C" } },
+  "aliases": { "s agostino": "sant-agostino" },
+  "displayNames": {
+    "sant-agostino": "Sant'Agostino",
+    "brin": "Brin",
+    "dinegro": "Dinegro",
+    "principe": "Principe",
+    "darsena": "Darsena",
+    "san-giorgio": "San Giorgio",
+    "de-ferrari": "De Ferrari",
+    "brignole": "Brignole"
+  },
+  "transfers": []
+}
