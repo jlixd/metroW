@@ -17,6 +17,15 @@
       "version": 1,
       "lines": 1,
       "stations": 8
+    },
+    {
+      "id": "roma",
+      "name": "Roma",
+      "country": "Italia",
+      "file": "data/roma.json",
+      "version": 1,
+      "lines": 3,
+      "stations": 74
     }
   ]
 }
