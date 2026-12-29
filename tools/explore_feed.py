@@ -43,7 +43,10 @@ def is_cand(r):
     txt = (r.get("route_long_name", "") + " " + r.get("route_short_name", "") + " " + r.get("route_desc", "")).lower()
     return t in ("1", "400", "401", "402", "403", "404", "12") or "metro" in txt
 
-cand = [r for r in routes if is_cand(r)]
+small_types = [r for r in routes if r.get("route_type") in ("0", "2")]
+cand = [r for r in routes if is_cand(r) and r.get("route_type") not in ("3", "200")]
+if len(small_types) <= 12:
+    cand += [r for r in small_types if r not in cand]
 out.append("## Linee candidate metro (%d)\n" % len(cand))
 for r in cand[:60]:
     out.append(str({k: r.get(k) for k in ("route_id", "agency_id", "route_short_name", "route_long_name", "route_type", "route_color")}))
@@ -78,6 +81,17 @@ if ids:
         out.append("\nOrari di esempio del percorso più frequente:\n")
         for x in sample[k]:
             out.append("  %s %s %s %s" % (x[0], stops.get(x[1], x[1]), x[2], x[3]))
+        out.append("")
+    out.append("## Tutti i nomi di fermata per linea (per capire gli interscambi)\n")
+    names = collections.defaultdict(set)
+    for rid in pat:
+        for k in pat[rid]:
+            for sid in k:
+                names[rid].add(stops.get(sid, sid))
+    rshort = {r["route_id"]: r.get("route_short_name") or r["route_id"] for r in routes}
+    for rid in sorted(names):
+        out.append("### %s (%s): %d nomi\n" % (rid, rshort.get(rid), len(names[rid])))
+        out.append(" | ".join(sorted(names[rid])))
         out.append("")
 open("reports/%s.md" % cid, "w").write("\n".join(out))
 print("ok", cid)
