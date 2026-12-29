@@ -3,7 +3,11 @@ name: Aggiorna dati città (GTFS)
 on:
   schedule:
     - cron: "0 5 1 * *"   # il 1 di ogni mese, alle 5:00 UTC
-  workflow_dispatch:       # oppure a mano: scheda Actions -> Run workflow
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/cities.json"
+      - "tools/city_*.json"       # oppure a mano: scheda Actions -> Run workflow
 
 permissions:
   contents: write

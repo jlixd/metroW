@@ -97,7 +97,12 @@ def convert(src, cfg, current, log):
             lines[r["route_id"]] = r
     if not lines:
         raise SystemExit("ERRORE: nessuna linea di metropolitana (route_type=1) nel feed.")
-    trips = {t["trip_id"]: t["route_id"] for t in src.rows("trips.txt") if t["route_id"] in lines}
+    # più route_id possono formare una sola linea (es. Roma B e B1): si unificano con lines[...]["id"]
+    lid_of = {rid: cfg.get("lines", {}).get(rid, {}).get("id", rid) for rid in lines}
+    trips = {t["trip_id"]: lid_of[t["route_id"]] for t in src.rows("trips.txt") if t["route_id"] in lines}
+    first_route = {}
+    for rid in sorted(lines):
+        first_route.setdefault(lid_of[rid], rid)
     log("linee metro: %s - viaggi: %d" % (", ".join(sorted(lines)), len(trips)))
 
     # 2) fermate -> stazioni (id stabile)
@@ -155,7 +160,7 @@ def convert(src, cfg, current, log):
 
     # 4) percorsi "massimi": niente tratte che sono solo un pezzo di un altro percorso
     out_lines = []
-    for ln in sorted(lines, key=lambda x: (len(x), x)):
+    for ln in sorted(set(lid_of.values()), key=lambda x: (len(x), x)):
         pats = patterns[ln]
         total = sum(pats.values())
         minimum = max(3, int(total * cfg.get("minRoutesShare", 0.02)))
@@ -192,10 +197,11 @@ def convert(src, cfg, current, log):
             a, b = key.split("|")
             if a in used and b in used:
                 segments[key] = round(statistics.median(vals) / 60.0, 2)
-        lcfg = cfg.get("lines", {}).get(ln, {})
-        lid = lcfg.get("id", ln)
+        rid0 = first_route[ln]
+        lcfg = cfg.get("lines", {}).get(rid0, {})
+        lid = ln
         prev = next((x for x in (current or {}).get("lines", []) if x["id"] == lid), None)
-        color = lcfg.get("color") or (prev["color"] if prev else "#" + (lines[ln].get("route_color") or "666666"))
+        color = lcfg.get("color") or (prev["color"] if prev else "#" + (lines[rid0].get("route_color") or "666666"))
         out_lines.append({"id": lid, "color": color, "minutesPerStop": 2, "segments": segments, "routes": maximal})
 
     used_all = set(s for l in out_lines for p in l["routes"] for s in p)

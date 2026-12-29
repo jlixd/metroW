@@ -1,6 +1,16 @@
 {
   "cities": [
-    { "config": "tools/city_milano.json", "url": "https://dati.comune.milano.it/gtfs.zip" },
-    { "config": "tools/city_genova.json", "url": "https://www.amt.genova.it/amt/GTFS/GTFS_AMT_GENOVA.zip" }
+    {
+      "config": "tools/city_milano.json",
+      "url": "https://dati.comune.milano.it/gtfs.zip"
+    },
+    {
+      "config": "tools/city_genova.json",
+      "url": "https://www.amt.genova.it/amt/GTFS/GTFS_AMT_GENOVA.zip"
+    },
+    {
+      "config": "tools/city_roma.json",
+      "url": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip"
+    }
   ]
 }

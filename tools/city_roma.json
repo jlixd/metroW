@@ -1,0 +1,65 @@
+{
+  "id": "roma",
+  "name": "Roma",
+  "country": "Italia",
+  "interchangeMinutes": 5,
+  "minRoutesShare": 0.02,
+  "minStations": 40,
+  "minLineStations": 10,
+  "routeIds": [
+    "MEA",
+    "MEB",
+    "MEB1",
+    "MEC"
+  ],
+  "stopNameStrip": "$^",
+  "lines": {
+    "MEA": {
+      "id": "A",
+      "color": "#E27439"
+    },
+    "MEB": {
+      "id": "B",
+      "color": "#0570B5"
+    },
+    "MEB1": {
+      "id": "B",
+      "color": "#0570B5"
+    },
+    "MEC": {
+      "id": "C",
+      "color": "#008456"
+    }
+  },
+  "aliases": {
+    "s giovanni": "san-giovanni",
+    "san giovanni": "san-giovanni",
+    "porta metronia": "metronia",
+    "colosseo fori imperiali": "colosseo",
+    "tiburtina f s": "tiburtina",
+    "s m del soccorso": "santa-maria-del-soccorso",
+    "s agnese annibaliano": "sant-agnese-annibaliano",
+    "cinecitta": "cinecitta"
+  },
+  "displayNames": {
+    "san-giovanni": "San Giovanni",
+    "metronia": "Porta Metronia",
+    "colosseo": "Colosseo",
+    "tiburtina": "Tiburtina FS",
+    "santa-maria-del-soccorso": "Santa Maria del Soccorso",
+    "sant-agnese-annibaliano": "Sant'Agnese/Annibaliano",
+    "cinecitta": "Cinecittà",
+    "conca-d-oro": "Conca d'Oro",
+    "eur-fermi": "EUR Fermi",
+    "eur-palasport": "EUR Palasport",
+    "eur-magliana": "EUR Magliana",
+    "baldo-degli-ubaldi": "Baldo degli Ubaldi",
+    "re-di-roma": "Re di Roma",
+    "porta-furba-quadraro": "Porta Furba-Quadraro",
+    "arco-di-travertino": "Arco di Travertino",
+    "parco-di-centocelle": "Parco di Centocelle",
+    "vittorio-emanuele": "Vittorio Emanuele",
+    "piramide": "Piramide"
+  },
+  "transfers": []
+}
