@@ -3,3 +3,4 @@
 # roma https://romamobilita.it/sites/default/files/rome_static_gtfs.zip   (già fatta)
 # londra https://gtfs-source-feeds.transit.land/uk-tfl.zip   (401: richiede chiave)
 londra https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/london/
+# rilancio con elenco fermate
