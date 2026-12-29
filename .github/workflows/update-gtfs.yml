@@ -24,7 +24,6 @@ jobs:
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
             V=$(python3 -c "import json;print(json.load(open('data/milano.json'))['version'])")
-            sed -i -E "s/(metro-app-v)[0-9]+/\1$V/" sw.js || true
             git config user.name "github-actions"
             git config user.email "actions@users.noreply.github.com"
             git add data
