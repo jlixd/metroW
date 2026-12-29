@@ -1,6 +1,6 @@
 /* Service worker: tiene in cache i file dell'app così si apre anche senza internet.
    I dati delle città vengono salvati a parte, nel database del telefono. */
-var CACHE = "metro-app-v11";
+var CACHE = "metro-app-v12";
 var SHELL = [
   "./",
   "index.html",

@@ -1,0 +1,36 @@
+{
+  "id": "milano",
+  "name": "Milano",
+  "country": "Italia",
+  "interchangeMinutes": 4,
+  "minRoutesShare": 0.01,
+  "aliases": {
+    "cadorna fn": "cadorna",
+    "cairoli": "cairoli",
+    "domodossola": "domodossola",
+    "lotto fieramilanocity": "lotto",
+    "p ta genova f s": "porta-genova",
+    "p ta venezia": "porta-venezia",
+    "rho fieramilano": "rho-fiera",
+    "s agostino": "sant-agostino",
+    "s ambrogio": "sant-ambrogio",
+    "san ambrogio": "sant-ambrogio",
+    "s leonardo": "san-leonardo",
+    "san cristoforo": "san-cristoforo",
+    "villa s g": "villa-san-giovanni"
+  },
+  "transfers": [
+    {
+      "a": "sforza-policlinico",
+      "b": "missori",
+      "minutes": 5
+    }
+  ],
+  "extraRoutes": [
+    {
+      "line": "M2",
+      "from": "assago-forum",
+      "to": "gessate"
+    }
+  ]
+}

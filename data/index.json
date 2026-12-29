@@ -5,7 +5,7 @@
       "name": "Milano",
       "country": "Italia",
       "file": "data/milano.json",
-      "version": 2,
+      "version": 3,
       "lines": 5,
       "stations": 125
     }

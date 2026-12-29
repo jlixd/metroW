@@ -33,7 +33,7 @@
           (stationLines[sid] = stationLines[sid] || new Set()).add(line.id);
           if (i === route.length - 1) return;
           var a = route[i], b = route[i + 1];
-          var m = line.minutesPerStop || 2;
+          var m = (line.segments && line.segments[[a, b].sort().join("|")]) || line.minutesPerStop || 2;
           [[a, b], [b, a]].forEach(function (p) {
             var key = service + "|" + p[0] + "|" + p[1];
             if (seen[key]) return;
@@ -139,6 +139,7 @@
       }
     });
     legs.forEach(function (leg) {
+      leg.minutes = Math.max(1, Math.round(leg.minutes));
       leg.walk = leg.service === "walk";
       leg.nStops = leg.walk ? 0 : leg.stops.length - 1;
       leg.directions = leg.walk ? [] : directionsFor(graph, leg.line, leg.stops);
@@ -156,7 +157,7 @@
     return {
       ok: true,
       stops: stops,
-      minutes: minutes,
+      minutes: Math.max(1, Math.round(minutes)),
       changes: Math.max(0, rides - 1),
       legs: legs
     };
@@ -168,7 +169,11 @@
     if (!fast.ok) return fast;
     var out = [{ kind: "fast", route: fast }];
     var few = findRoute(graph, from, to, { changePenalty: 1000 });
-    if (few.ok && few.changes < fast.changes) out.push({ kind: "few", route: few });
+    if (few.ok && few.changes < fast.changes) {
+      // se "meno cambi" non è più lento (dopo l'arrotondamento) è migliore in tutto: lo mostro da solo
+      if (few.minutes <= fast.minutes) out = [{ kind: "fast", route: few }];
+      else out.push({ kind: "few", route: few });
+    }
     return { ok: true, routes: out };
   }
 
