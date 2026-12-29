@@ -1,7 +1,7 @@
 {
  "id": "milano",
  "name": "Milano",
- "version": 3,
+ "version": 4,
  "note": "Dati generati dal feed GTFS ufficiale di ATM con tools/gtfs_to_city.py (solo metropolitana).",
  "interchangeMinutes": 4,
  "stations": {
