@@ -70,7 +70,7 @@ File nello zip: agency.txt (4 KB), stops.txt (1553 KB), routes.txt (26 KB), cale
 
 Counter({'3': 850, '200': 163, '1': 13, '4': 12, '6': 4, '2': 2, '0': 1})
 
-## Linee candidate metro (13)
+## Linee candidate metro (16)
 
 {'route_id': '137823', 'agency_id': 'OP14161', 'route_short_name': 'Waterloo & City', 'route_long_name': '', 'route_type': '1', 'route_color': None}
 {'route_id': '10245834', 'agency_id': 'OP14161', 'route_short_name': 'Jubilee', 'route_long_name': '', 'route_type': '1', 'route_color': None}
@@ -85,12 +85,12 @@ Counter({'3': 850, '200': 163, '1': 13, '4': 12, '6': 4, '2': 2, '0': 1})
 {'route_id': '15445812', 'agency_id': 'OP14161', 'route_short_name': 'Metropolitan', 'route_long_name': '', 'route_type': '1', 'route_color': None}
 {'route_id': '15445819', 'agency_id': 'OP14161', 'route_short_name': 'District', 'route_long_name': '', 'route_type': '1', 'route_color': None}
 {'route_id': '15596801', 'agency_id': 'OP14161', 'route_short_name': 'Jubilee', 'route_long_name': '', 'route_type': '1', 'route_color': None}
+{'route_id': '4069348', 'agency_id': 'OP14169', 'route_short_name': 'Tram', 'route_long_name': '', 'route_type': '0', 'route_color': None}
+{'route_id': '10884596', 'agency_id': 'OP14163', 'route_short_name': 'DLR', 'route_long_name': '', 'route_type': '2', 'route_color': None}
+{'route_id': '15596944', 'agency_id': 'OP14163', 'route_short_name': 'DLR', 'route_long_name': '', 'route_type': '2', 'route_color': None}
 
 ## Altre linee non-bus (tram/treno ecc.)
 
-{'route_id': '4069348', 'route_short_name': 'Tram', 'route_long_name': '', 'route_type': '0'}
-{'route_id': '10884596', 'route_short_name': 'DLR', 'route_long_name': '', 'route_type': '2'}
-{'route_id': '15596944', 'route_short_name': 'DLR', 'route_long_name': '', 'route_type': '2'}
 
 ## Percorsi per linea
 
@@ -175,6 +175,33 @@ Orari di esempio del percorso più frequente:
   28 Colindale Underground Station 10:35:00 10:35:00
   29 Burnt Oak Underground Station 10:38:00 10:38:00
   30 Edgware Underground Station 10:41:00 10:41:00
+
+### 10884596 (4218 viaggi)
+
+- 592 viaggi, 15 fermate: Bank DLR Station > Shadwell DLR Station > Limehouse DLR Station > Westferry DLR Station > Canary Wharf DLR Station > Heron Quays DLR Station > South Quay DLR Station > Crossharbour DLR Station > Mudchute DLR Station > Island Gardens DLR Station > Cutty Sark (for Maritime Greenwich) DLR Station > Greenwich DLR Station > Deptford Bridge DLR Station > Elverson Road DLR Station > Lewisham DLR Station
+- 581 viaggi, 16 fermate: Lewisham DLR Station > Elverson Road DLR Station > Deptford Bridge DLR Station > Greenwich DLR Station > Cutty Sark (for Maritime Greenwich) DLR Station > Island Gardens DLR Station > Mudchute DLR Station > Crossharbour DLR Station > South Quay DLR Station > Heron Quays DLR Station > Canary Wharf DLR Station > West India Quay DLR Station > Westferry DLR Station > Limehouse DLR Station > Shadwell DLR Station > Bank DLR Station
+- 491 viaggi, 9 fermate: Stratford DLR Station > Pudding Mill Lane DLR Station > Bow Church DLR Station > Devons Road DLR Station > Langdon Park DLR Station > All Saints DLR Station > Poplar DLR Station > West India Quay DLR Station > Canary Wharf DLR Station
+- 485 viaggi, 9 fermate: Canary Wharf DLR Station > West India Quay DLR Station > Poplar DLR Station > All Saints DLR Station > Langdon Park DLR Station > Devons Road DLR Station > Bow Church DLR Station > Pudding Mill Lane DLR Station > Stratford DLR Station
+- 341 viaggi, 16 fermate: Tower Gateway DLR Station > Shadwell DLR Station > Limehouse DLR Station > Westferry DLR Station > Poplar DLR Station > Blackwall DLR Station > East India DLR Station > Canning Town DLR Station > Royal Victoria DLR Station > Custom House (for ExCel) DLR Station > Prince Regent DLR Station > Royal Albert DLR Station > Beckton Park DLR Station > Cyprus DLR Station > Gallions Reach DLR Station > Beckton DLR Station
+- 337 viaggi, 16 fermate: Beckton DLR Station > Gallions Reach DLR Station > Cyprus DLR Station > Beckton Park DLR Station > Royal Albert DLR Station > Prince Regent DLR Station > Custom House (for ExCel) DLR Station > Royal Victoria DLR Station > Canning Town DLR Station > East India DLR Station > Blackwall DLR Station > Poplar DLR Station > Westferry DLR Station > Limehouse DLR Station > Shadwell DLR Station > Tower Gateway DLR Station
+
+Orari di esempio del percorso più frequente:
+
+  0 Bank DLR Station 12:15:00 12:15:00
+  1 Shadwell DLR Station 12:19:00 12:20:00
+  2 Limehouse DLR Station 12:22:00 12:22:00
+  3 Westferry DLR Station 12:23:00 12:24:00
+  4 Canary Wharf DLR Station 12:27:00 12:27:00
+  5 Heron Quays DLR Station 12:28:00 12:28:00
+  6 South Quay DLR Station 12:30:00 12:30:00
+  7 Crossharbour DLR Station 12:32:00 12:33:00
+  8 Mudchute DLR Station 12:34:00 12:34:00
+  9 Island Gardens DLR Station 12:35:00 12:35:00
+  10 Cutty Sark (for Maritime Greenwich) DLR Station 12:37:00 12:37:00
+  11 Greenwich DLR Station 12:39:00 12:40:00
+  12 Deptford Bridge DLR Station 12:41:00 12:42:00
+  13 Elverson Road DLR Station 12:43:00 12:43:00
+  14 Lewisham DLR Station 12:44:00 12:44:00
 
 ### 12838352 (4161 viaggi)
 
@@ -555,3 +582,120 @@ Orari di esempio del percorso più frequente:
   24 Queensbury Underground Station 02:59:00 02:59:00
   25 Canons Park Underground Station 03:01:00 03:01:00
   26 Stanmore Underground Station 03:03:00 03:03:00
+
+### 15596944 (1584 viaggi)
+
+- 232 viaggi, 15 fermate: Bank DLR Station > Shadwell DLR Station > Limehouse DLR Station > Westferry DLR Station > Canary Wharf DLR Station > Heron Quays DLR Station > South Quay DLR Station > Crossharbour DLR Station > Mudchute DLR Station > Island Gardens DLR Station > Cutty Sark (for Maritime Greenwich) DLR Station > Greenwich DLR Station > Deptford Bridge DLR Station > Elverson Road DLR Station > Lewisham DLR Station
+- 227 viaggi, 16 fermate: Lewisham DLR Station > Elverson Road DLR Station > Deptford Bridge DLR Station > Greenwich DLR Station > Cutty Sark (for Maritime Greenwich) DLR Station > Island Gardens DLR Station > Mudchute DLR Station > Crossharbour DLR Station > South Quay DLR Station > Heron Quays DLR Station > Canary Wharf DLR Station > West India Quay DLR Station > Westferry DLR Station > Limehouse DLR Station > Shadwell DLR Station > Bank DLR Station
+- 195 viaggi, 9 fermate: Stratford DLR Station > Pudding Mill Lane DLR Station > Bow Church DLR Station > Devons Road DLR Station > Langdon Park DLR Station > All Saints DLR Station > Poplar DLR Station > West India Quay DLR Station > Canary Wharf DLR Station
+- 191 viaggi, 9 fermate: Canary Wharf DLR Station > West India Quay DLR Station > Poplar DLR Station > All Saints DLR Station > Langdon Park DLR Station > Devons Road DLR Station > Bow Church DLR Station > Pudding Mill Lane DLR Station > Stratford DLR Station
+- 122 viaggi, 16 fermate: Tower Gateway DLR Station > Shadwell DLR Station > Limehouse DLR Station > Westferry DLR Station > Poplar DLR Station > Blackwall DLR Station > East India DLR Station > Canning Town DLR Station > Royal Victoria DLR Station > Custom House (for ExCel) DLR Station > Prince Regent DLR Station > Royal Albert DLR Station > Beckton Park DLR Station > Cyprus DLR Station > Gallions Reach DLR Station > Beckton DLR Station
+- 120 viaggi, 16 fermate: Beckton DLR Station > Gallions Reach DLR Station > Cyprus DLR Station > Beckton Park DLR Station > Royal Albert DLR Station > Prince Regent DLR Station > Custom House (for ExCel) DLR Station > Royal Victoria DLR Station > Canning Town DLR Station > East India DLR Station > Blackwall DLR Station > Poplar DLR Station > Westferry DLR Station > Limehouse DLR Station > Shadwell DLR Station > Tower Gateway DLR Station
+
+Orari di esempio del percorso più frequente:
+
+  0 Bank DLR Station 12:15:00 12:15:00
+  1 Shadwell DLR Station 12:19:00 12:20:00
+  2 Limehouse DLR Station 12:22:00 12:22:00
+  3 Westferry DLR Station 12:23:00 12:24:00
+  4 Canary Wharf DLR Station 12:27:00 12:27:00
+  5 Heron Quays DLR Station 12:28:00 12:28:00
+  6 South Quay DLR Station 12:30:00 12:30:00
+  7 Crossharbour DLR Station 12:32:00 12:33:00
+  8 Mudchute DLR Station 12:34:00 12:34:00
+  9 Island Gardens DLR Station 12:35:00 12:35:00
+  10 Cutty Sark (for Maritime Greenwich) DLR Station 12:37:00 12:37:00
+  11 Greenwich DLR Station 12:39:00 12:40:00
+  12 Deptford Bridge DLR Station 12:41:00 12:42:00
+  13 Elverson Road DLR Station 12:43:00 12:43:00
+  14 Lewisham DLR Station 12:44:00 12:44:00
+
+### 4069348 (1880 viaggi)
+
+- 351 viaggi, 12 fermate: New Addington Tram Stop > King Henry's Drive Tram Stop > Fieldway Tram Stop > Addington Village Tram Stop > Gravel Hill Tram Stop > Coombe Lane Tram Stop > Lloyd Park Tram Stop > Sandilands Tram Stop > Lebanon Road Tram Stop > East Croydon Tram Stop > George Street Tram Stop > Church Street Tram Stop
+- 351 viaggi, 14 fermate: Church Street Tram Stop > Centrale Tram Stop > West Croydon Tram Stop > Wellesley Road Tram Stop > East Croydon Tram Stop > Lebanon Road Tram Stop > Sandilands Tram Stop > Lloyd Park Tram Stop > Coombe Lane Tram Stop > Gravel Hill Tram Stop > Addington Village Tram Stop > Fieldway Tram Stop > King Henry's Drive Tram Stop > New Addington Tram Stop
+- 271 viaggi, 29 fermate: Wimbledon Tram Stop > Dundonald Road Tram Stop > Merton Park Tram Stop > Morden Road Tram Stop > Phipps Bridge Tram Stop > Belgrave Walk Tram Stop > Mitcham Tram Stop > Mitcham Junction Tram Stop > Beddington Lane Tram Stop > Therapia Lane Tram Stop > Ampere Way Tram Stop > Waddon Marsh Tram Stop > Wandle Park Tram Stop > Reeves Corner Tram Stop > Centrale Tram Stop > West Croydon Tram Stop > Wellesley Road Tram Stop > East Croydon Tram Stop > Lebanon Road Tram Stop > Sandilands Tram Stop > Addiscombe Tram Stop > Blackhorse Lane Tram Stop > Woodside Tram Stop > Arena Tram Stop > Harrington Road Tram Stop > Birkbeck Tram Stop > Avenue Road Tram Stop > Beckenham Road Tram Stop > Beckenham Junction Tram Stop
+- 264 viaggi, 27 fermate: Beckenham Junction Tram Stop > Beckenham Road Tram Stop > Avenue Road Tram Stop > Birkbeck Tram Stop > Harrington Road Tram Stop > Arena Tram Stop > Woodside Tram Stop > Blackhorse Lane Tram Stop > Addiscombe Tram Stop > Sandilands Tram Stop > Lebanon Road Tram Stop > East Croydon Tram Stop > George Street Tram Stop > Church Street Tram Stop > Wandle Park Tram Stop > Waddon Marsh Tram Stop > Ampere Way Tram Stop > Therapia Lane Tram Stop > Beddington Lane Tram Stop > Mitcham Junction Tram Stop > Mitcham Tram Stop > Belgrave Walk Tram Stop > Phipps Bridge Tram Stop > Morden Road Tram Stop > Merton Park Tram Stop > Dundonald Road Tram Stop > Wimbledon Tram Stop
+- 154 viaggi, 25 fermate: Wimbledon Tram Stop > Dundonald Road Tram Stop > Merton Park Tram Stop > Morden Road Tram Stop > Phipps Bridge Tram Stop > Belgrave Walk Tram Stop > Mitcham Tram Stop > Mitcham Junction Tram Stop > Beddington Lane Tram Stop > Therapia Lane Tram Stop > Ampere Way Tram Stop > Waddon Marsh Tram Stop > Wandle Park Tram Stop > Reeves Corner Tram Stop > Centrale Tram Stop > West Croydon Tram Stop > Wellesley Road Tram Stop > East Croydon Tram Stop > Lebanon Road Tram Stop > Sandilands Tram Stop > Addiscombe Tram Stop > Blackhorse Lane Tram Stop > Woodside Tram Stop > Arena Tram Stop > Elmers End Tram Stop
+- 146 viaggi, 23 fermate: Elmers End Tram Stop > Arena Tram Stop > Woodside Tram Stop > Blackhorse Lane Tram Stop > Addiscombe Tram Stop > Sandilands Tram Stop > Lebanon Road Tram Stop > East Croydon Tram Stop > George Street Tram Stop > Church Street Tram Stop > Wandle Park Tram Stop > Waddon Marsh Tram Stop > Ampere Way Tram Stop > Therapia Lane Tram Stop > Beddington Lane Tram Stop > Mitcham Junction Tram Stop > Mitcham Tram Stop > Belgrave Walk Tram Stop > Phipps Bridge Tram Stop > Morden Road Tram Stop > Merton Park Tram Stop > Dundonald Road Tram Stop > Wimbledon Tram Stop
+
+Orari di esempio del percorso più frequente:
+
+  0 New Addington Tram Stop 08:10:00 08:10:00
+  1 King Henry's Drive Tram Stop 08:11:00 08:11:00
+  2 Fieldway Tram Stop 08:13:00 08:13:00
+  3 Addington Village Tram Stop 08:15:00 08:15:00
+  4 Gravel Hill Tram Stop 08:17:00 08:17:00
+  5 Coombe Lane Tram Stop 08:20:00 08:20:00
+  6 Lloyd Park Tram Stop 08:23:00 08:23:00
+  7 Sandilands Tram Stop 08:27:00 08:27:00
+  8 Lebanon Road Tram Stop 08:29:00 08:29:00
+  9 East Croydon Tram Stop 08:31:00 08:31:00
+  10 George Street Tram Stop 08:33:00 08:33:00
+  11 Church Street Tram Stop 08:35:00 08:35:00
+
+## Tutti i nomi di fermata per linea (per capire gli interscambi)
+
+### 10245834 (Jubilee): 27 nomi
+
+Baker Street Underground Station | Bermondsey Underground Station | Bond Street Underground Station | Canada Water Underground Station | Canary Wharf Underground Station | Canning Town Underground Station | Canons Park Underground Station | Dollis Hill Underground Station | Finchley Road Underground Station | Green Park Underground Station | Kilburn Underground Station | Kingsbury Underground Station | London Bridge Underground Station | Neasden Underground Station | North Greenwich Underground Station | Queensbury Underground Station | Southwark Underground Station | St. John's Wood Underground Station | Stanmore Underground Station | Stratford Underground Station | Swiss Cottage Underground Station | Waterloo Underground Station | Wembley Park Underground Station | West Ham Underground Station | West Hampstead Underground Station | Westminster Underground Station | Willesden Green Underground Station
+
+### 10423673 (Northern): 52 nomi
+
+Angel Underground Station | Archway Underground Station | Balham Underground Station | Bank Underground Station | Battersea Power Station Underground Station | Belsize Park Underground Station | Borough Underground Station | Brent Cross Underground Station | Burnt Oak Underground Station | Camden Town Underground Station | Chalk Farm Underground Station | Charing Cross Underground Station | Clapham Common Underground Station | Clapham North Underground Station | Clapham South Underground Station | Colindale Underground Station | Colliers Wood Underground Station | East Finchley Underground Station | Edgware Underground Station | Elephant & Castle Underground Station | Embankment Underground Station | Euston Underground Station | Finchley Central Underground Station | Golders Green Underground Station | Goodge Street Underground Station | Hampstead Underground Station | Hendon Central Underground Station | High Barnet Underground Station | Highgate Underground Station | Kennington Underground Station | Kentish Town Underground Station | King's Cross St. Pancras Underground Station | Leicester Square Underground Station | London Bridge Underground Station | Mill Hill East Underground Station | Moorgate Underground Station | Morden Underground Station | Mornington Crescent Underground Station | Nine Elms Underground Station | Old Street Underground Station | Oval Underground Station | South Wimbledon Underground Station | Stockwell Underground Station | Tooting Bec Underground Station | Tooting Broadway Underground Station | Tottenham Court Road Underground Station | Totteridge & Whetstone Underground Station | Tufnell Park Underground Station | Warren Street Underground Station | Waterloo Underground Station | West Finchley Underground Station | Woodside Park Underground Station
+
+### 10884596 (DLR): 45 nomi
+
+Abbey Road DLR Station | All Saints DLR Station | Bank DLR Station | Beckton DLR Station | Beckton Park DLR Station | Blackwall DLR Station | Bow Church DLR Station | Canary Wharf DLR Station | Canning Town DLR Station | Crossharbour DLR Station | Custom House (for ExCel) DLR Station | Cutty Sark (for Maritime Greenwich) DLR Station | Cyprus DLR Station | Deptford Bridge DLR Station | Devons Road DLR Station | East India DLR Station | Elverson Road DLR Station | Gallions Reach DLR Station | Greenwich DLR Station | Heron Quays DLR Station | Island Gardens DLR Station | King George V DLR Station | Langdon Park DLR Station | Lewisham DLR Station | Limehouse DLR Station | London City Airport DLR Station | Mudchute DLR Station | Pontoon Dock DLR Station | Poplar DLR Station | Prince Regent DLR Station | Pudding Mill Lane DLR Station | Royal Albert DLR Station | Royal Victoria DLR Station | Shadwell DLR Station | South Quay DLR Station | Star Lane DLR Station | Stratford DLR Station | Stratford High Street DLR Station | Stratford International DLR Station | Tower Gateway DLR Station | West Ham DLR Station | West India Quay DLR Station | West Silvertown DLR Station | Westferry DLR Station | Woolwich Arsenal DLR Station
+
+### 12838352 (Victoria): 16 nomi
+
+Blackhorse Road Underground Station | Brixton Underground Station | Euston Underground Station | Finsbury Park Underground Station | Green Park Underground Station | Highbury & Islington Underground Station | King's Cross St. Pancras Underground Station | Oxford Circus Underground Station | Pimlico Underground Station | Seven Sisters Underground Station | Stockwell Underground Station | Tottenham Hale Underground Station | Vauxhall Underground Station | Victoria Underground Station | Walthamstow Central Underground Station | Warren Street Underground Station
+
+### 12838358 (Central): 49 nomi
+
+Bank Underground Station | Barkingside Underground Station | Bethnal Green Underground Station | Bond Street Underground Station | Buckhurst Hill Underground Station | Chancery Lane Underground Station | Chigwell Underground Station | Debden Underground Station | Ealing Broadway Underground Station | East Acton Underground Station | Epping Underground Station | Fairlop Underground Station | Gants Hill Underground Station | Grange Hill Underground Station | Greenford Underground Station | Hainault Underground Station | Hanger Lane Underground Station | Holborn Underground Station | Holland Park Underground Station | Lancaster Gate Underground Station | Leyton Underground Station | Leytonstone Underground Station | Liverpool Street Underground Station | Loughton Underground Station | Marble Arch Underground Station | Mile End Underground Station | Newbury Park Underground Station | North Acton Underground Station | Northolt Underground Station | Notting Hill Gate Underground Station | Oxford Circus Underground Station | Perivale Underground Station | Queensway Underground Station | Redbridge Underground Station | Roding Valley Underground Station | Ruislip Gardens Underground Station | Shepherd's Bush (Central) Underground Station | Snaresbrook Underground Station | South Ruislip Underground Station | South Woodford Underground Station | St. Paul's Underground Station | Stratford Underground Station | Theydon Bois Underground Station | Tottenham Court Road Underground Station | Wanstead Underground Station | West Acton Underground Station | West Ruislip Underground Station | White City Underground Station | Woodford Underground Station
+
+### 13031462 (Hammersmith & City): 37 nomi
+
+Aldgate East Underground Station | Baker Street Underground Station | Barbican Underground Station | Barking Underground Station | Becontree Underground Station | Bow Road Underground Station | Bromley-by-Bow Underground Station | Dagenham East Underground Station | Dagenham Heathway Underground Station | East Ham Underground Station | Edgware Road (Circle Line) Underground Station | Elm Park Underground Station | Euston Square Underground Station | Farringdon Underground Station | Goldhawk Road Underground Station | Great Portland Street Underground Station | Hammersmith (H&C Line) Underground Station | Hornchurch Underground Station | King's Cross St. Pancras Underground Station | Ladbroke Grove Underground Station | Latimer Road Underground Station | Liverpool Street Underground Station | Mile End Underground Station | Moorgate Underground Station | Paddington (H&C Line)-Underground | Plaistow Underground Station | Royal Oak Underground Station | Shepherd's Bush Market Underground Station | Stepney Green Underground Station | Upminster Bridge Underground Station | Upminster Underground Station | Upney Underground Station | Upton Park Underground Station | West Ham Underground Station | Westbourne Park Underground Station | Whitechapel Underground Station | Wood Lane Underground Station
+
+### 13031477 (Circle): 58 nomi
+
+Acton Town Underground Station | Aldgate East Underground Station | Aldgate Underground Station | Baker Street Underground Station | Barbican Underground Station | Barking Underground Station | Barons Court Underground Station | Bayswater Underground Station | Blackfriars Underground Station | Bow Road Underground Station | Bromley-by-Bow Underground Station | Cannon Street Underground Station | Chiswick Park Underground Station | Ealing Broadway Underground Station | Ealing Common Underground Station | Earl's Court Underground Station | East Ham Underground Station | Edgware Road (Circle Line) Underground Station | Embankment Underground Station | Euston Square Underground Station | Farringdon Underground Station | Gloucester Road Underground Station | Goldhawk Road Underground Station | Great Portland Street Underground Station | Hammersmith (Dist&Picc Line) Underground Station | Hammersmith (H&C Line) Underground Station | High Street Kensington Underground Station | King's Cross St. Pancras Underground Station | Ladbroke Grove Underground Station | Latimer Road Underground Station | Liverpool Street Underground Station | Mansion House Underground Station | Mile End Underground Station | Monument Underground Station | Moorgate Underground Station | Notting Hill Gate Underground Station | Paddington (H&C Line)-Underground | Paddington Underground Station | Plaistow Underground Station | Ravenscourt Park Underground Station | Royal Oak Underground Station | Shepherd's Bush Market Underground Station | Sloane Square Underground Station | South Kensington Underground Station | St. James's Park Underground Station | Stamford Brook Underground Station | Stepney Green Underground Station | Temple Underground Station | Tower Hill Underground Station | Turnham Green Underground Station | Upton Park Underground Station | Victoria Underground Station | West Ham Underground Station | West Kensington Underground Station | Westbourne Park Underground Station | Westminster Underground Station | Whitechapel Underground Station | Wood Lane Underground Station
+
+### 13031489 (District): 60 nomi
+
+Acton Town Underground Station | Aldgate East Underground Station | Barking Underground Station | Barons Court Underground Station | Bayswater Underground Station | Becontree Underground Station | Blackfriars Underground Station | Bow Road Underground Station | Bromley-by-Bow Underground Station | Cannon Street Underground Station | Chiswick Park Underground Station | Dagenham East Underground Station | Dagenham Heathway Underground Station | Ealing Broadway Underground Station | Ealing Common Underground Station | Earl's Court Underground Station | East Ham Underground Station | East Putney Underground Station | Edgware Road (Circle Line) Underground Station | Elm Park Underground Station | Embankment Underground Station | Fulham Broadway Underground Station | Gloucester Road Underground Station | Gunnersbury Underground Station | Hammersmith (Dist&Picc Line) Underground Station | High Street Kensington Underground Station | Hornchurch Underground Station | Kensington (Olympia) Underground Station | Kew Gardens Underground Station | Mansion House Underground Station | Mile End Underground Station | Monument Underground Station | Notting Hill Gate Underground Station | Paddington Underground Station | Parsons Green Underground Station | Plaistow Underground Station | Putney Bridge Underground Station | Ravenscourt Park Underground Station | Richmond Underground Station | Sloane Square Underground Station | South Kensington Underground Station | Southfields Underground Station | St. James's Park Underground Station | Stamford Brook Underground Station | Stepney Green Underground Station | Temple Underground Station | Tower Hill Underground Station | Turnham Green Underground Station | Upminster Bridge Underground Station | Upminster Underground Station | Upney Underground Station | Upton Park Underground Station | Victoria Underground Station | West Brompton Underground Station | West Ham Underground Station | West Kensington Underground Station | Westminster Underground Station | Whitechapel Underground Station | Wimbledon Park Underground Station | Wimbledon Underground Station
+
+### 13031500 (Piccadilly): 54 nomi
+
+Acton Town Underground Station | Alperton Underground Station | Arnos Grove Underground Station | Arsenal Underground Station | Barons Court Underground Station | Boston Manor Underground Station | Bounds Green Underground Station | Caledonian Road Underground Station | Cockfosters Underground Station | Covent Garden Underground Station | Ealing Common Underground Station | Earl's Court Underground Station | Eastcote Underground Station | Finsbury Park Underground Station | Gloucester Road Underground Station | Green Park Underground Station | Hammersmith (Dist&Picc Line) Underground Station | Hatton Cross Underground Station | Heathrow Terminal 4 Underground Station | Heathrow Terminal 5 Underground Station | Heathrow Terminals 1-2-3 Underground Station | Heathrow Terminals 2 & 3 Underground Station | Hillingdon Underground Station | Holborn Underground Station | Holloway Road Underground Station | Hounslow Central Underground Station | Hounslow East Underground Station | Hounslow West Underground Station | Hyde Park Corner Underground Station | Ickenham Underground Station | King's Cross St. Pancras Underground Station | Knightsbridge Underground Station | Leicester Square Underground Station | Manor House Underground Station | North Ealing Underground Station | Northfields Underground Station | Oakwood Underground Station | Osterley Underground Station | Park Royal Underground Station | Piccadilly Circus Underground Station | Rayners Lane Underground Station | Ruislip Manor Underground Station | Ruislip Underground Station | Russell Square Underground Station | South Ealing Underground Station | South Harrow Underground Station | South Kensington Underground Station | Southgate Underground Station | Sudbury Hill Underground Station | Sudbury Town Underground Station | Turnham Green Underground Station | Turnpike Lane Underground Station | Uxbridge Underground Station | Wood Green Underground Station
+
+### 137823 (Waterloo & City): 2 nomi
+
+Bank Underground Station | Waterloo Underground Station
+
+### 15184914 (Bakerloo): 25 nomi
+
+Baker Street Underground Station | Charing Cross Underground Station | Edgware Road (Bakerloo) Underground Station | Elephant & Castle Underground Station | Embankment Underground Station | Harlesden Underground Station | Harrow & Wealdstone Underground Station | Kensal Green Underground Station | Kenton Underground Station | Kilburn Park Underground Station | Lambeth North Underground Station | Maida Vale Underground Station | Marylebone Underground Station | North Wembley Underground Station | Oxford Circus Underground Station | Paddington Underground Station | Piccadilly Circus Underground Station | Queen's Park Underground Station | Regent's Park Underground Station | South Kenton Underground Station | Stonebridge Park Underground Station | Warwick Avenue Underground Station | Waterloo Underground Station | Wembley Central Underground Station | Willesden Junction Underground Station
+
+### 15445812 (Metropolitan): 35 nomi
+
+Aldgate Underground Station | Amersham Underground Station | Baker Street Underground Station | Barbican Underground Station | Chalfont & Latimer Underground Station | Chesham Underground Station | Chorleywood Underground Station | Croxley Underground Station | Eastcote Underground Station | Euston Square Underground Station | Farringdon Underground Station | Finchley Road Underground Station | Great Portland Street Underground Station | Harrow-on-the-Hill Underground Station | Hillingdon Underground Station | Ickenham Underground Station | King's Cross St. Pancras Underground Station | Liverpool Street Underground Station | Moor Park Underground Station | Moorgate Underground Station | North Harrow Underground Station | Northwick Park Underground Station | Northwood Hills Underground Station | Northwood Underground Station | Pinner Underground Station | Preston Road Underground Station | Rayners Lane Underground Station | Rickmansworth Underground Station | Ruislip Manor Underground Station | Ruislip Underground Station | Uxbridge Underground Station | Watford Underground Station | Wembley Park Underground Station | West Harrow Underground Station | Willesden Green Underground Station
+
+### 15445819 (District): 60 nomi
+
+Acton Town Underground Station | Aldgate East Underground Station | Barking Underground Station | Barons Court Underground Station | Bayswater Underground Station | Becontree Underground Station | Blackfriars Underground Station | Bow Road Underground Station | Bromley-by-Bow Underground Station | Cannon Street Underground Station | Chiswick Park Underground Station | Dagenham East Underground Station | Dagenham Heathway Underground Station | Ealing Broadway Underground Station | Ealing Common Underground Station | Earl's Court Underground Station | East Ham Underground Station | East Putney Underground Station | Edgware Road (Circle Line) Underground Station | Elm Park Underground Station | Embankment Underground Station | Fulham Broadway Underground Station | Gloucester Road Underground Station | Gunnersbury Underground Station | Hammersmith (Dist&Picc Line) Underground Station | High Street Kensington Underground Station | Hornchurch Underground Station | Kensington (Olympia) Underground Station | Kew Gardens Underground Station | Mansion House Underground Station | Mile End Underground Station | Monument Underground Station | Notting Hill Gate Underground Station | Paddington Underground Station | Parsons Green Underground Station | Plaistow Underground Station | Putney Bridge Underground Station | Ravenscourt Park Underground Station | Richmond Underground Station | Sloane Square Underground Station | South Kensington Underground Station | Southfields Underground Station | St. James's Park Underground Station | Stamford Brook Underground Station | Stepney Green Underground Station | Temple Underground Station | Tower Hill Underground Station | Turnham Green Underground Station | Upminster Bridge Underground Station | Upminster Underground Station | Upney Underground Station | Upton Park Underground Station | Victoria Underground Station | West Brompton Underground Station | West Ham Underground Station | West Kensington Underground Station | Westminster Underground Station | Whitechapel Underground Station | Wimbledon Park Underground Station | Wimbledon Underground Station
+
+### 15596801 (Jubilee): 27 nomi
+
+Baker Street Underground Station | Bermondsey Underground Station | Bond Street Underground Station | Canada Water Underground Station | Canary Wharf Underground Station | Canning Town Underground Station | Canons Park Underground Station | Dollis Hill Underground Station | Finchley Road Underground Station | Green Park Underground Station | Kilburn Underground Station | Kingsbury Underground Station | London Bridge Underground Station | Neasden Underground Station | North Greenwich Underground Station | Queensbury Underground Station | Southwark Underground Station | St. John's Wood Underground Station | Stanmore Underground Station | Stratford Underground Station | Swiss Cottage Underground Station | Waterloo Underground Station | Wembley Park Underground Station | West Ham Underground Station | West Hampstead Underground Station | Westminster Underground Station | Willesden Green Underground Station
+
+### 15596944 (DLR): 45 nomi
+
+Abbey Road DLR Station | All Saints DLR Station | Bank DLR Station | Beckton DLR Station | Beckton Park DLR Station | Blackwall DLR Station | Bow Church DLR Station | Canary Wharf DLR Station | Canning Town DLR Station | Crossharbour DLR Station | Custom House (for ExCel) DLR Station | Cutty Sark (for Maritime Greenwich) DLR Station | Cyprus DLR Station | Deptford Bridge DLR Station | Devons Road DLR Station | East India DLR Station | Elverson Road DLR Station | Gallions Reach DLR Station | Greenwich DLR Station | Heron Quays DLR Station | Island Gardens DLR Station | King George V DLR Station | Langdon Park DLR Station | Lewisham DLR Station | Limehouse DLR Station | London City Airport DLR Station | Mudchute DLR Station | Pontoon Dock DLR Station | Poplar DLR Station | Prince Regent DLR Station | Pudding Mill Lane DLR Station | Royal Albert DLR Station | Royal Victoria DLR Station | Shadwell DLR Station | South Quay DLR Station | Star Lane DLR Station | Stratford DLR Station | Stratford High Street DLR Station | Stratford International DLR Station | Tower Gateway DLR Station | West Ham DLR Station | West India Quay DLR Station | West Silvertown DLR Station | Westferry DLR Station | Woolwich Arsenal DLR Station
+
+### 4069348 (Tram): 39 nomi
+
+Addington Village Tram Stop | Addiscombe Tram Stop | Ampere Way Tram Stop | Arena Tram Stop | Avenue Road Tram Stop | Beckenham Junction Tram Stop | Beckenham Road Tram Stop | Beddington Lane Tram Stop | Belgrave Walk Tram Stop | Birkbeck Tram Stop | Blackhorse Lane Tram Stop | Centrale Tram Stop | Church Street Tram Stop | Coombe Lane Tram Stop | Dundonald Road Tram Stop | East Croydon Tram Stop | Elmers End Tram Stop | Fieldway Tram Stop | George Street Tram Stop | Gravel Hill Tram Stop | Harrington Road Tram Stop | King Henry's Drive Tram Stop | Lebanon Road Tram Stop | Lloyd Park Tram Stop | Merton Park Tram Stop | Mitcham Junction Tram Stop | Mitcham Tram Stop | Morden Road Tram Stop | New Addington Tram Stop | Phipps Bridge Tram Stop | Reeves Corner Tram Stop | Sandilands Tram Stop | Therapia Lane Tram Stop | Waddon Marsh Tram Stop | Wandle Park Tram Stop | Wellesley Road Tram Stop | West Croydon Tram Stop | Wimbledon Tram Stop | Woodside Tram Stop
