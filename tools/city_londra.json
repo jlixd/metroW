@@ -1,0 +1,145 @@
+{
+  "id": "londra",
+  "name": "Londra",
+  "country": "Regno Unito",
+  "interchangeMinutes": 5,
+  "minRoutesShare": 0.01,
+  "minStations": 150,
+  "minLineStations": 2,
+  "keepCase": true,
+  "routeIds": [
+    "10245834",
+    "15596801",
+    "10423673",
+    "12838352",
+    "12838358",
+    "13031462",
+    "13031477",
+    "13031489",
+    "15445819",
+    "13031500",
+    "137823",
+    "15184914",
+    "15445812",
+    "10884596",
+    "15596944",
+    "4069348"
+  ],
+  "stopNameStrip": "\\s*-?\\s*(Underground( Station)?|DLR Station|Tram Stop)$",
+  "lines": {
+    "10245834": {
+      "id": "Jub",
+      "color": "#A0A5A9"
+    },
+    "15596801": {
+      "id": "Jub",
+      "color": "#A0A5A9"
+    },
+    "10423673": {
+      "id": "Nor",
+      "color": "#000000"
+    },
+    "12838352": {
+      "id": "Vic",
+      "color": "#0098D4"
+    },
+    "12838358": {
+      "id": "Cen",
+      "color": "#E32017"
+    },
+    "13031462": {
+      "id": "H&C",
+      "color": "#F3A9BB"
+    },
+    "13031477": {
+      "id": "Cir",
+      "color": "#FFD300"
+    },
+    "13031489": {
+      "id": "Dis",
+      "color": "#00782A"
+    },
+    "15445819": {
+      "id": "Dis",
+      "color": "#00782A"
+    },
+    "13031500": {
+      "id": "Pic",
+      "color": "#003688"
+    },
+    "137823": {
+      "id": "W&C",
+      "color": "#95CDBA"
+    },
+    "15184914": {
+      "id": "Bak",
+      "color": "#B36305"
+    },
+    "15445812": {
+      "id": "Met",
+      "color": "#9B0056"
+    },
+    "10884596": {
+      "id": "DLR",
+      "color": "#00A4A7"
+    },
+    "15596944": {
+      "id": "DLR",
+      "color": "#00A4A7"
+    },
+    "4069348": {
+      "id": "Tram",
+      "color": "#84B817"
+    }
+  },
+  "aliases": {},
+  "displayNames": {
+    "edgware-road-circle-line": "Edgware Road (Circle)",
+    "edgware-road-bakerloo": "Edgware Road (Bakerloo)",
+    "hammersmith-dist-picc-line": "Hammersmith (District & Piccadilly)",
+    "hammersmith-h-c-line": "Hammersmith (H&C)",
+    "paddington-h-c-line": "Paddington (H&C)"
+  },
+  "transfers": [
+    {
+      "a": "edgware-road-bakerloo",
+      "b": "edgware-road-circle-line",
+      "minutes": 4
+    },
+    {
+      "a": "hammersmith-dist-picc-line",
+      "b": "hammersmith-h-c-line",
+      "minutes": 4
+    },
+    {
+      "a": "paddington-h-c-line",
+      "b": "paddington",
+      "minutes": 5
+    },
+    {
+      "a": "shepherd-s-bush-central",
+      "b": "shepherd-s-bush-market",
+      "minutes": 6
+    },
+    {
+      "a": "bank",
+      "b": "monument",
+      "minutes": 4
+    },
+    {
+      "a": "tower-gateway",
+      "b": "tower-hill",
+      "minutes": 5
+    },
+    {
+      "a": "euston",
+      "b": "euston-square",
+      "minutes": 5
+    },
+    {
+      "a": "aldgate",
+      "b": "aldgate-east",
+      "minutes": 5
+    }
+  ]
+}

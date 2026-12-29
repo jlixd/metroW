@@ -11,6 +11,10 @@
     {
       "config": "tools/city_roma.json",
       "url": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip"
+    },
+    {
+      "config": "tools/city_londra.json",
+      "url": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/london/"
     }
   ]
 }

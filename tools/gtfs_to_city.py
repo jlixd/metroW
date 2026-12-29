@@ -121,7 +121,8 @@ def convert(src, cfg, current, log):
             sid = slug(stem(name))
             if sid not in cur_names and sid not in stations:
                 new_stations.append(sid)
-        stations[sid] = cfg.get("displayNames", {}).get(sid) or cur_names.get(sid) or pretty(name)
+        shown = stem(name) if cfg.get("keepCase") else pretty(name)
+        stations[sid] = cfg.get("displayNames", {}).get(sid) or cur_names.get(sid) or shown
         return sid
 
     cache = {}
@@ -200,17 +201,33 @@ def convert(src, cfg, current, log):
         rid0 = first_route[ln]
         lcfg = cfg.get("lines", {}).get(rid0, {})
         lid = ln
+        # tratte senza nessun tempo positivo nel feed (orari uguali): 1 minuto, segnalato
+        missing = 0
+        for p_ in maximal:
+            for a_, b_ in zip(p_, p_[1:]):
+                k_ = "|".join(sorted((a_, b_)))
+                if k_ not in segments:
+                    segments[k_] = 1.0
+                    missing += 1
+        if missing:
+            log("  %s: %d tratte senza tempo nel feed, stimate 1 minuto" % (ln, missing))
         prev = next((x for x in (current or {}).get("lines", []) if x["id"] == lid), None)
         color = lcfg.get("color") or (prev["color"] if prev else "#" + (lines[rid0].get("route_color") or "666666"))
         out_lines.append({"id": lid, "color": color, "minutesPerStop": 2, "segments": segments, "routes": maximal})
 
     used_all = set(s for l in out_lines for p in l["routes"] for s in p)
+    good = []
+    for t in cfg.get("transfers", []):
+        if t["a"] in used_all and t["b"] in used_all:
+            good.append(t)
+        else:
+            log("ATTENZIONE: passaggio a piedi ignorato (fermata non trovata): %s" % t)
     city = {
         "id": cfg["id"],
         "name": cfg["name"],
         "interchangeMinutes": cfg.get("interchangeMinutes", 4),
         "stations": {k: v for k, v in stations.items() if k in used_all},
-        "transfers": cfg.get("transfers", []),
+        "transfers": good,
         "lines": out_lines,
     }
     return city, new_stations
