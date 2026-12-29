@@ -1,3 +1,4 @@
 # una riga per feed:  id  url   (le righe che iniziano con # sono ignorate)
 # Quando modifichi questo file e lo carichi su GitHub, parte da solo il workflow "Esplora feed GTFS"
-roma https://romamobilita.it/sites/default/files/rome_static_gtfs.zip
+# roma https://romamobilita.it/sites/default/files/rome_static_gtfs.zip   (già fatta)
+londra https://gtfs-source-feeds.transit.land/uk-tfl.zip
